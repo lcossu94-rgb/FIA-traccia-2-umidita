@@ -56,6 +56,29 @@ def calculate_statistics(data):
 
 
 
+def find_max_high(results):
+
+    max_station = None
+    max_percentage = -1
+
+    for row in results:
+
+        station = row["station"]
+        percentage = row["pct_high"]
+
+        if percentage > max_percentage:
+
+            max_percentage = percentage
+            max_station = station
+
+        elif percentage == max_percentage:
+
+            if station < max_station:
+                max_station = station
+
+    return max_station
+
+
 
 
 
