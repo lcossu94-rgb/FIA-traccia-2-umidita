@@ -8,10 +8,12 @@ def classify_humidity(humidity):
 
 
 
+
 def calculate_statistics(data):
 
     stations = {}
 
+    # Raggruppamento e conteggio
     for row in data:
 
         station = row["station"]
@@ -25,10 +27,10 @@ def calculate_statistics(data):
             }
 
         category = classify_humidity(humidity)
-
         stations[station][category] += 1
 
-        results = []
+    # Calcolo delle percentuali
+    results = []
 
     for station in stations:
 
@@ -53,6 +55,7 @@ def calculate_statistics(data):
         })
 
     return results
+
 
 
 
